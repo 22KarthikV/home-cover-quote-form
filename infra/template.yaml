@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Home Cover Quote Form. Demo project. Not a real quote or insurance offer.
+
+Parameters:
+  WebOrigin:
+    Type: String
+    Description: The web app's address, for example https://www.example.com with no slash at the end.
+
+Resources:
+  QuotesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  QuotesApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref WebOrigin
+        AllowMethods:
+          - GET
+          - POST
+        AllowHeaders:
+          - content-type
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+
+  QuotesFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      # "npm run build" already makes api/dist, so SAM only needs to upload it.
+      SkipBuild: true
+    Properties:
+      CodeUri: ../api/dist
+      Handler: src/handler.handler
+      Runtime: nodejs26.x
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref QuotesTable
+      Policies:
+        # A transaction that only puts items needs PutItem and nothing more.
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+              Resource: !GetAtt QuotesTable.Arn
+      Events:
+        CreateQuote:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref QuotesApi
+            Method: POST
+            Path: /quotes
+        GetQuote:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref QuotesApi
+            Method: GET
+            Path: /quotes/{id}
+
+Outputs:
+  ApiUrl:
+    Description: Address of the API
+    Value: !GetAtt QuotesApi.ApiEndpoint
