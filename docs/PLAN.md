@@ -36,21 +36,22 @@ Status is one of: to do, doing, done, blocked.
 
 | Task                                                   | Owner        | Status |
 | ------------------------------------------------------ | ------------ | ------ |
-| At least 15 pricing tests and one full browser journey | tester       | to do  |
-| Reopen a quote after adding v2 rules                   | tester       | to do  |
-| Second brand in its own commit                         | api          | to do  |
-| Same request 20 times at once                          | tester       | to do  |
-| Response time script                                   | api          | to do  |
+| At least 15 pricing tests and one full browser journey | tester       | done   |
+| Reopen a quote after adding v2 rules                   | tester       | done   |
+| Second brand in its own commit                         | api          | done   |
+| Same request 20 times at once                          | tester       | done   |
+| Response time script                                   | api          | done   |
 | Response time on real AWS                              | Karthik      | to do  |
-| Record results                                         | orchestrator | to do  |
+| Record results                                         | orchestrator | done   |
 
 ## Phase 4: finish
 
-| Task                                | Owner        | Status |
-| ----------------------------------- | ------------ | ------ |
-| README, `DEPLOY.md`, `INTERVIEW.md` | orchestrator | to do  |
-| README part on own decisions        | Karthik      | to do  |
-| Final review                        | reviewer     | to do  |
+| Task                                | Owner        | Status                                         |
+| ----------------------------------- | ------------ | ---------------------------------------------- |
+| README, `DEPLOY.md`, `INTERVIEW.md` | orchestrator | done                                           |
+| README part on own decisions        | Karthik      | to do                                          |
+| Final review                        | reviewer     | to do                                          |
+| Web app on Vercel                   | orchestrator | blocked: Vercel needs access to the repository |
 
 ## Answered questions
 
