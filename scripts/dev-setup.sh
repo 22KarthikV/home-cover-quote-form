@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.."
 
 npm install
 
+# The local API reads its settings from .env. Keep the file if it is already there.
+[ -f .env ] || cp .env.example .env
+
 # Start Docker if it is not running.
 if ! docker info >/dev/null 2>&1; then
   (dockerd >/tmp/dockerd.log 2>&1 &)
@@ -20,4 +23,4 @@ docker start home-cover-dynamodb >/dev/null 2>&1 ||
   docker run -d --name home-cover-dynamodb -p 8000:8000 amazon/dynamodb-local >/dev/null
 
 echo "DynamoDB Local is running on http://localhost:8000"
-echo "Creating the table is not implemented yet (Phase 2)."
+npm run create-table

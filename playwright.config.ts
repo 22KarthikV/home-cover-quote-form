@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { defineConfig, devices } from '@playwright/test';
 
 // The two servers below inherit these fake local settings. DynamoDB Local must be running.
-process.loadEnvFile('.env.example');
+Object.assign(process.env, parseEnv(readFileSync('.env.example', 'utf8')));
 
 export default defineConfig({
   testDir: 'tests/e2e',
