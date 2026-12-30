@@ -1,29 +1,55 @@
-import type { CreateQuoteRequest, PriceRequest, PriceResult, Quote } from '@home-cover/shared';
+import type {
+  ApiError,
+  CreateQuoteRequest,
+  ErrorCode,
+  PriceRequest,
+  PriceResult,
+  Quote,
+} from '@home-cover/shared';
 
-/**
- * FAKE RESPONSE: returns the same made-up price for every set of answers.
- * Phase 2 will replace it with a real POST /prices request.
- */
-export async function fetchPrice(_request: PriceRequest): Promise<PriceResult> {
-  return {
-    status: 'offered',
-    monthlyPricePence: 1600,
-    breakdown: [
-      { label: 'Base price', amountPence: 900 },
-      { label: 'Boiler age', amountPence: 250 },
-      { label: 'Home type', amountPence: 150 },
-      { label: 'Cover level', amountPence: 500 },
-      { label: 'Excess', amountPence: -200 },
-    ],
-  };
+/** Thrown when a request fails. The code is missing if the API never answered or sent no code. */
+export class RequestError extends Error {
+  code: ErrorCode | undefined;
+
+  constructor(code?: ErrorCode) {
+    super(code ?? 'The request failed');
+    this.code = code;
+  }
 }
 
-/** Will send POST /quotes and return the saved quote. */
-export async function createQuote(_request: CreateQuoteRequest): Promise<Quote> {
-  throw new Error('createQuote is not implemented yet');
+/** Works out a price and saves nothing. */
+export function fetchPrice(request: PriceRequest): Promise<PriceResult> {
+  return send('/prices', request);
 }
 
-/** Will send GET /quotes/{id} and return the saved quote. */
-export async function fetchQuote(_id: string): Promise<Quote> {
-  throw new Error('fetchQuote is not implemented yet');
+/** Saves a quote. Sending the same request key and answers again returns the first quote. */
+export function createQuote(request: CreateQuoteRequest): Promise<Quote> {
+  return send('/quotes', request);
+}
+
+/** Opens a saved quote. */
+export function fetchQuote(id: string): Promise<Quote> {
+  return send(`/quotes/${encodeURIComponent(id)}`);
+}
+
+/** Sends a POST when there is a body, or a GET when there is not. */
+async function send<Result>(path: string, body?: object): Promise<Result> {
+  let response: Response;
+  let data: unknown;
+  try {
+    response = await fetch(
+      import.meta.env.VITE_API_URL + path,
+      body && {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      },
+    );
+    data = await response.json();
+  } catch {
+    // No connection, or the response was not JSON.
+    throw new RequestError();
+  }
+  if (!response.ok) throw new RequestError((data as Partial<ApiError> | null)?.error);
+  return data as Result;
 }

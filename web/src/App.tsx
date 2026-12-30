@@ -1,71 +1,81 @@
 import { brandSchema, DISCLAIMER, type Answers, type PriceResult } from '@home-cover/shared';
-import { useEffect, useRef, useState } from 'react';
-import { fetchPrice } from './api.ts';
-import { PriceSummary } from './components/PriceSummary.tsx';
+import { useState } from 'react';
+import { fetchPrice, RequestError } from './api.ts';
+import { PriceScreen } from './components/PriceScreen.tsx';
 import { QuoteForm } from './components/QuoteForm.tsx';
+import { SavedQuote } from './components/SavedQuote.tsx';
+import { useHeadingFocus } from './useHeadingFocus.ts';
 
+const params = new URLSearchParams(window.location.search);
+const quoteId = params.get('quote');
 /** The brand comes from `?brand=` or the default setting. It is undefined if neither is usable. */
-const brand = brandSchema.safeParse(
-  new URLSearchParams(window.location.search).get('brand') || import.meta.env.VITE_DEFAULT_BRAND,
-).data;
+const brand = brandSchema.safeParse(params.get('brand') || import.meta.env.VITE_DEFAULT_BRAND).data;
 
 /** Every page shares this frame, so the disclaimer is always there. */
 export function App() {
   return (
     <>
-      <main>{brand ? <QuoteJourney brand={brand} /> : <MissingBrand />}</main>
+      <main>
+        <Page />
+      </main>
       <footer>{DISCLAIMER}</footer>
     </>
   );
 }
 
-function MissingBrand() {
+/** The page address decides what to show. */
+function Page() {
+  if (quoteId) return <SavedQuote quoteId={quoteId} />;
+  if (brand) return <QuoteJourney brand={brand} />;
+  return <BadBrand />;
+}
+
+function BadBrand() {
   return (
     <>
-      <h1>We cannot show this page</h1>
-      <p>The link does not say which brand to use. Check the link and try again.</p>
+      <h1 tabIndex={-1}>We cannot show this page</h1>
+      <p>This link does not have a brand we can use. Check the link and try again.</p>
     </>
   );
 }
 
 type Screen =
-  { name: 'form'; isLoading: boolean } | { name: 'price'; result: PriceResult } | { name: 'error' };
+  | { name: 'form'; isLoading: boolean }
+  | { name: 'price'; result: PriceResult }
+  | { name: 'bad-brand' | 'error' };
 
-/** Moves between the form, the price and the error screen. */
+/** One press of "Get my price". Its key stops the same submission being saved twice. */
+interface Submission {
+  requestKey: string;
+  answers: Answers;
+}
+
+/** Moves between the form, the price and the error screens. */
 function QuoteJourney({ brand }: { brand: string }) {
   const [screen, setScreen] = useState<Screen>({ name: 'form', isLoading: false });
-  const [answers, setAnswers] = useState<Answers>();
+  const [submission, setSubmission] = useState<Submission>();
+  const container = useHeadingFocus(screen.name);
 
-  // Move focus to the new heading, so keyboard and screen reader users know the screen changed.
-  // The first screen is left alone.
-  const container = useRef<HTMLDivElement>(null);
-  const focusedScreen = useRef(screen.name);
-  useEffect(() => {
-    if (focusedScreen.current === screen.name) return;
-    focusedScreen.current = screen.name;
-    container.current?.querySelector('h1')?.focus();
-  }, [screen.name]);
+  function submit(answers: Answers) {
+    const newSubmission = { requestKey: crypto.randomUUID(), answers };
+    setSubmission(newSubmission);
+    getPrice(newSubmission);
+  }
 
-  async function getPrice(newAnswers: Answers) {
-    setAnswers(newAnswers);
+  async function getPrice({ answers }: Submission) {
     setScreen({ name: 'form', isLoading: true });
     try {
-      const result = await fetchPrice({ brand, answers: newAnswers });
+      const result = await fetchPrice({ brand, answers });
       setScreen({ name: 'price', result });
-    } catch {
-      setScreen({ name: 'error' });
+    } catch (error) {
+      const isBadBrand = error instanceof RequestError && error.code === 'unknown_brand';
+      setScreen({ name: isBadBrand ? 'bad-brand' : 'error' });
     }
   }
 
-  const changeAnswersButton = (
-    <button
-      type="button"
-      className="secondary"
-      onClick={() => setScreen({ name: 'form', isLoading: false })}
-    >
-      Change my answers
-    </button>
-  );
+  function changeAnswers() {
+    setScreen({ name: 'form', isLoading: false });
+  }
 
   return (
     <div ref={container}>
@@ -73,25 +83,34 @@ function QuoteJourney({ brand }: { brand: string }) {
         <>
           <h1 tabIndex={-1}>Home Cover Quote</h1>
           <p>Answer 4 questions to see a monthly price for boiler cover.</p>
-          <QuoteForm onSubmit={getPrice} isLoading={screen.isLoading} initialAnswers={answers} />
+          <QuoteForm
+            onSubmit={submit}
+            isLoading={screen.isLoading}
+            initialAnswers={submission?.answers}
+          />
         </>
       )}
 
-      {screen.name === 'price' && (
-        <>
-          <PriceSummary result={screen.result} />
-          {changeAnswersButton}
-        </>
+      {screen.name === 'price' && submission && (
+        <PriceScreen
+          result={screen.result}
+          request={{ brand, ...submission }}
+          onChangeAnswers={changeAnswers}
+        />
       )}
 
-      {screen.name === 'error' && answers && (
+      {screen.name === 'bad-brand' && <BadBrand />}
+
+      {screen.name === 'error' && submission && (
         <>
           <h1 tabIndex={-1}>Sorry, something went wrong</h1>
           <p>We could not get your price. Your answers are still here.</p>
-          <button type="button" onClick={() => getPrice(answers)}>
+          <button type="button" onClick={() => getPrice(submission)}>
             Try again
           </button>
-          {changeAnswersButton}
+          <button type="button" className="secondary" onClick={changeAnswers}>
+            Change my answers
+          </button>
         </>
       )}
     </div>

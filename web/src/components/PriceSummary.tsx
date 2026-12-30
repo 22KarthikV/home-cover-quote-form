@@ -1,4 +1,4 @@
-import type { PriceResult } from '@home-cover/shared';
+import type { BreakdownLine, PriceResult } from '@home-cover/shared';
 import { formatPence } from '../formatPence.ts';
 
 interface PriceSummaryProps {
@@ -19,12 +19,26 @@ export function PriceSummary({ result }: PriceSummaryProps) {
   return (
     <>
       <h1 tabIndex={-1}>Your price</h1>
-      <p className="price">
-        <strong>{formatPence(result.monthlyPricePence)}</strong> a month
-      </p>
+      <MonthlyPrice pence={result.monthlyPricePence} />
+      <Breakdown lines={result.breakdown} totalPence={result.monthlyPricePence} />
+    </>
+  );
+}
+
+export function MonthlyPrice({ pence }: { pence: number }) {
+  return (
+    <p className="price">
+      <strong>{formatPence(pence)}</strong> a month
+    </p>
+  );
+}
+
+export function Breakdown({ lines, totalPence }: { lines: BreakdownLine[]; totalPence: number }) {
+  return (
+    <>
       <h2>How we worked it out</h2>
-      <dl className="breakdown">
-        {result.breakdown.map((line) => (
+      <dl className="rows">
+        {lines.map((line) => (
           <div key={line.label}>
             <dt>{line.label}</dt>
             <dd>{formatPence(line.amountPence)}</dd>
@@ -32,7 +46,7 @@ export function PriceSummary({ result }: PriceSummaryProps) {
         ))}
         <div className="total">
           <dt>Total each month</dt>
-          <dd>{formatPence(result.monthlyPricePence)}</dd>
+          <dd>{formatPence(totalPence)}</dd>
         </div>
       </dl>
     </>

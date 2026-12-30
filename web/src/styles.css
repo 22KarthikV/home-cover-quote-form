@@ -156,9 +156,10 @@ input[aria-invalid='true'],
   outline: none;
 }
 
-/* Buttons */
+/* Buttons, and links that look like buttons */
 
-button {
+button,
+.button {
   display: block;
   width: 100%;
   min-height: 3.25rem;
@@ -170,10 +171,12 @@ button {
   color: #ffffff;
   font: inherit;
   font-weight: 600;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
-button.secondary {
+.secondary {
   background: transparent;
   color: var(--accent);
 }
@@ -182,18 +185,18 @@ button[aria-disabled='true'] {
   cursor: progress;
 }
 
-/* Price */
+/* Price and saved quote */
 
 .price strong {
   font-size: 3rem;
   line-height: 1.1;
 }
 
-.breakdown {
+.rows {
   margin: 0 0 2rem;
 }
 
-.breakdown div {
+.rows div {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -201,15 +204,25 @@ button[aria-disabled='true'] {
   border-bottom: 1px solid var(--line);
 }
 
-.breakdown dd {
+.rows dd {
   margin: 0;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.breakdown .total {
+.rows .total {
   border-top: 2px solid var(--text);
   border-bottom: 0;
   font-weight: 600;
+}
+
+/* A long link has no spaces, so it must be allowed to break anywhere. */
+.quote-link {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  overflow-wrap: anywhere;
 }
 
 /* Read out by screen readers but not shown. */
@@ -228,8 +241,9 @@ button[aria-disabled='true'] {
     padding-top: 3rem;
   }
 
-  button {
-    width: auto;
+  button,
+  .button {
+    width: fit-content;
     min-width: 16rem;
   }
 }
