@@ -1,0 +1,26 @@
+{
+  "brand": "maplewick",
+  "version": 1,
+  "baseMonthlyPence": 900,
+  "boilerAgeBands": [
+    { "maxAgeYears": 5, "addPence": 0 },
+    { "maxAgeYears": 10, "addPence": 250 },
+    { "maxAgeYears": 15, "addPence": 600 }
+  ],
+  "homeTypeAddPence": {
+    "flat": 0,
+    "terraced": 100,
+    "semi-detached": 150,
+    "detached": 300
+  },
+  "coverLevelAddPence": {
+    "boiler": 0,
+    "boiler-and-heating": 500,
+    "full-home": 1100
+  },
+  "excessAddPence": {
+    "0": 0,
+    "6000": -200,
+    "10000": -350
+  }
+}

@@ -37,7 +37,7 @@ This is a small portfolio project. Its owner must be able to explain every part 
 | `npm test`            | Unit tests (`*.test.ts` beside the code)                   |
 | `npm run test:e2e`    | Browser tests (`tests/e2e/*.spec.ts`)                      |
 | `npm run build`       | Bundles the Lambda into `api/dist` and the web app         |
-| `npm run check-rules` | Checks the rules files (stub until Phase 1)                |
+| `npm run check-rules` | Checks the rules files. `build` runs this first            |
 | `npm run dev:web`     | Web app on port 5173                                       |
 | `npm run dev:api`     | Local API on port 3000 (stub until Phase 2)                |
 
