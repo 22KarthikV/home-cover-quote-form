@@ -54,15 +54,17 @@ With the same answers as above, the API then returned 1650 pence for tindercove.
 
 Command, 2026-12-30 01:28 UTC, where every request had the same key and answers:
 
-```
-seq 20 | xargs -P 20 -I{} curl -s localhost:3000/quotes -H 'content-type: application/json' -d '<request>' ...
+```bash
+KEY=$(cat /proc/sys/kernel/random/uuid)
+B='"brand":"maplewick","answers":{"boilerAgeYears":8,"homeType":"semi-detached","coverLevel":"boiler-and-heating","excessPence":6000}'
+seq 20 | xargs -P 20 -I{} curl -s -w '\n%{http_code}\n' localhost:3000/quotes -H 'content-type: application/json' -d "{\"requestKey\":\"$KEY\",$B}" -o r{}.json
 ```
 
 Output: one `201` (created), nineteen `200` (already saved), and 1 different quote ID across all 20 answers. The test "20 identical requests at once create exactly one quote" also counts the items in the table.
 
 DynamoDB Local may not handle collisions exactly as real AWS does.
 
-## Response time on real AWS
+## Response time of a price check on real AWS
 
 **PENDING: Karthik to measure.** First deploy the API with [DEPLOY.md](DEPLOY.md).
 
@@ -76,4 +78,4 @@ DynamoDB Local may not handle collisions exactly as real AWS does.
 3. Copy the whole output here. It includes the date, the first request, the median and the slowest.
 4. Write down where you ran it from, for example "home Wi-Fi in London", because distance changes the times.
 
-The first request also includes the time to open the connection, so it is a little longer than the cold start alone.
+The script times `POST /prices` only, so the result does not include the database. The first request also includes the time to open the connection, so it is a little longer than the cold start alone.

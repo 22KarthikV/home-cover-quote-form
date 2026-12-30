@@ -50,7 +50,7 @@ Status is one of: to do, doing, done, blocked.
 | ----------------------------------- | ------------ | ---------------------------------------------- |
 | README, `DEPLOY.md`, `INTERVIEW.md` | orchestrator | done                                           |
 | README part on own decisions        | Karthik      | to do                                          |
-| Final review                        | reviewer     | to do                                          |
+| Final review                        | reviewer     | done                                           |
 | Web app on Vercel                   | orchestrator | blocked: Vercel needs access to the repository |
 
 ## Answered questions

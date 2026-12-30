@@ -8,7 +8,7 @@ A homeowner answers 4 short questions on a phone and gets a monthly price for bo
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 22.18 or newer, and [Docker](https://www.docker.com) running.
+You need [Node.js](https://nodejs.org) 22.18 or newer, and [Docker](https://www.docker.com) running. On Windows, use WSL.
 
 ```bash
 npm run setup
@@ -67,7 +67,7 @@ Measured on a local database, not on real AWS. The commands and outputs are in [
 | Reopen a quote after new price rules          | Same price                    |
 | Add a second brand                            | 1 rules file changed, no code |
 | Send the same request 20 times at once        | 1 saved quote                 |
-| Response time on real AWS                     | PENDING: Karthik to measure   |
+| Response time of a price check on real AWS    | PENDING: Karthik to measure   |
 
 ## Limits
 
@@ -76,7 +76,7 @@ Measured on a local database, not on real AWS. The commands and outputs are in [
 - There are no accounts, and a lost link cannot be recovered.
 - The "quote expired" page links to the default brand, because it does not know the quote's brand.
 - It was tested in Chrome only, with a simulated phone. Nobody has tested it with a screen reader.
-- The table's free capacity allows about 2 to 3 saves a second over a long time.
+- The table's free capacity allows about 2 to 3 saves a second over a long time. This is a calculation, not a measurement.
 
 ## How this was built
 

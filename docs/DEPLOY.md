@@ -23,9 +23,11 @@ AWS now emails you if you spend more than the free allowance. It is a warning on
 
 ## 2. Install the tools
 
+On Windows, do all of this inside [WSL](https://learn.microsoft.com/windows/wsl/install), because the build uses Linux commands.
+
 - [Node.js](https://nodejs.org) 22.18 or newer
-- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-- [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
+- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), version 2.32.0 or newer
+- [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html), the latest version
 
 Then sign in. This opens your browser, and you do not need to create any access keys:
 
@@ -33,7 +35,17 @@ Then sign in. This opens your browser, and you do not need to create any access 
 aws login
 ```
 
-If it asks for a region, use `eu-west-2` (London).
+If it asks for a region, use `eu-west-2` (London). If you sign in as an IAM user, that user also needs the `SignInLocalDevelopmentAccess` policy. If SAM later says that it cannot find credentials, follow the steps for older tools on [this AWS page](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html).
+
+Get the project:
+
+```bash
+git clone https://github.com/22KarthikV/home-cover-quote-form.git
+```
+
+```bash
+cd home-cover-quote-form
+```
 
 ## 3. Put the web app on Vercel
 
@@ -74,6 +86,8 @@ Answer the questions like this:
 | Disable rollback                                | `n`                                                          |
 | A function has no authentication. Is this okay? | `y` each time, because the quote form is public              |
 | Save arguments to a configuration file          | `y`                                                          |
+| Configuration file and environment              | press Enter for each                                         |
+| Deploy this changeset?                          | `y`. This comes last, after a list of what will be created   |
 
 The wording can differ between SAM versions. When it finishes, copy the **ApiUrl** from the outputs.
 
@@ -102,6 +116,8 @@ npm run build
 ```bash
 sam deploy --template-file infra/template.yaml
 ```
+
+Answer `y` when it asks to deploy the changeset.
 
 ## Delete everything
 

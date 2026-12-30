@@ -33,7 +33,7 @@ Not the saved one. `POST /quotes` takes only the key, brand and answers, and the
 ## AWS and safety
 
 **9. What can the Lambda function do in AWS?**
-It can read and add items in this one table, and nothing else. It cannot delete or list quotes. See `infra/template.yaml:59`. The API also limits request rates (line 42) and accepts browser calls only from the web app's address (line 34).
+It can read and put items in this one table, and write its own logs. It cannot delete or list quotes. See `infra/template.yaml:59`. The condition at `api/src/quotes.ts:109` stops it replacing a saved quote. The API also limits request rates (line 42) and accepts browser calls only from the web app's address (line 34).
 
 ## Testing
 
