@@ -1,0 +1,26 @@
+{
+  "brand": "tindercove",
+  "version": 1,
+  "baseMonthlyPence": 1100,
+  "boilerAgeBands": [
+    { "maxAgeYears": 3, "addPence": 0 },
+    { "maxAgeYears": 8, "addPence": 200 },
+    { "maxAgeYears": 12, "addPence": 450 }
+  ],
+  "homeTypeAddPence": {
+    "flat": 0,
+    "terraced": 50,
+    "semi-detached": 100,
+    "detached": 200
+  },
+  "coverLevelAddPence": {
+    "boiler": 0,
+    "boiler-and-heating": 400,
+    "full-home": 900
+  },
+  "excessAddPence": {
+    "0": 0,
+    "6000": -150,
+    "10000": -300
+  }
+}
