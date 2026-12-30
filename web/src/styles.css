@@ -1,1 +1,235 @@
-/* Phone-first styles will go here. */
+/* Phone first: everything is one column. Larger screens only get more space around it. */
+
+:root {
+  --text: #2b2622;
+  --muted: #5f574f;
+  --page: #f8f4ec;
+  --card: #ffffff;
+  --border: #857b70;
+  --line: #e4dccf;
+  --accent: #1d5c4b;
+  --accent-soft: #e8f1ed;
+  --error: #a3231a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+main,
+footer {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Headings are focused by code when the screen changes. Nobody can type in them. */
+h1:focus {
+  outline: none;
+}
+
+/* Questions */
+
+form {
+  margin-top: 2rem;
+}
+
+.question {
+  min-width: 0;
+  margin: 0 0 2rem;
+  padding: 0;
+  border: 0;
+}
+
+.question-title {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+p.hint {
+  margin-bottom: 0.5rem;
+}
+
+.error {
+  margin-bottom: 0.5rem;
+  color: var(--error);
+  font-weight: 600;
+}
+
+input[type='number'] {
+  width: 8rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+
+input[aria-invalid='true'],
+[aria-invalid='true'] .option {
+  border-color: var(--error);
+}
+
+/* The whole box is the label, so all of it can be tapped. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  margin-bottom: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.option .hint {
+  display: block;
+}
+
+.option input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.option:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.option input:focus-visible {
+  outline: none;
+}
+
+/* Buttons */
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+/* Price */
+
+.price strong {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.breakdown {
+  margin: 0 0 2rem;
+}
+
+.breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.breakdown dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown .total {
+  border-top: 2px solid var(--text);
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+/* Read out by screen readers but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  main {
+    padding-top: 3rem;
+  }
+
+  button {
+    width: auto;
+    min-width: 16rem;
+  }
+}

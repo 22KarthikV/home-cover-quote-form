@@ -1,8 +1,21 @@
 import type { CreateQuoteRequest, PriceRequest, PriceResult, Quote } from '@home-cover/shared';
 
-/** Will send POST /prices and return the price. Nothing is saved. */
+/**
+ * FAKE RESPONSE: returns the same made-up price for every set of answers.
+ * Phase 2 will replace it with a real POST /prices request.
+ */
 export async function fetchPrice(_request: PriceRequest): Promise<PriceResult> {
-  throw new Error('fetchPrice is not implemented yet');
+  return {
+    status: 'offered',
+    monthlyPricePence: 1600,
+    breakdown: [
+      { label: 'Base price', amountPence: 900 },
+      { label: 'Boiler age', amountPence: 250 },
+      { label: 'Home type', amountPence: 150 },
+      { label: 'Cover level', amountPence: 500 },
+      { label: 'Excess', amountPence: -200 },
+    ],
+  };
 }
 
 /** Will send POST /quotes and return the saved quote. */

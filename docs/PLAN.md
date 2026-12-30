@@ -15,11 +15,11 @@ Status is one of: to do, doing, done, blocked.
 | Task                                                       | Owner        | Status |
 | ---------------------------------------------------------- | ------------ | ------ |
 | Owner answers the open questions below                     | Karthik      | done   |
-| Rules for one invented brand, `rules.ts`, `check-rules.ts` | api          | to do  |
-| `calculatePrice`                                           | api          | to do  |
-| Make the build run `check-rules`                           | orchestrator | to do  |
-| Form and price screen with a fixed response                | web          | to do  |
-| Pricing tests worked out by hand                           | tester       | to do  |
+| Rules for one invented brand, `rules.ts`, `check-rules.ts` | api          | done   |
+| `calculatePrice`                                           | api          | done   |
+| Make the build run `check-rules`                           | orchestrator | done   |
+| Form and price screen with a fixed response                | web          | done   |
+| Pricing tests worked out by hand                           | tester       | done   |
 | Review                                                     | reviewer     | to do  |
 
 ## Phase 2: saving

@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "setup": "bash scripts/dev-setup.sh",
-    "dev:api": "node --watch api/src/local.ts",
+    "dev:api": "node --env-file=.env --watch api/src/local.ts",
     "dev:web": "npm run dev -w web",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
