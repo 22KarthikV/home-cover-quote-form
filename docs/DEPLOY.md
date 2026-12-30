@@ -51,6 +51,8 @@ cd home-cover-quote-form
 
 You need its address before you deploy the API.
 
+**Already done for this repository.** The address is `https://home-cover-quote-form.vercel.app`, so go to step 4. The steps below are for starting again from nothing.
+
 1. On GitHub, open **Settings**, **Applications**, **Vercel**, **Configure**. Under **Repository access**, add `home-cover-quote-form`.
 2. In Vercel, choose **Add New**, **Project**, and import `home-cover-quote-form`. The build settings come from `vercel.json`, so leave them alone.
 3. Under **Environment Variables**, add `VITE_DEFAULT_BRAND` with the value `maplewick`.

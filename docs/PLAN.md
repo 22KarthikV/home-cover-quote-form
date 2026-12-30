@@ -46,12 +46,13 @@ Status is one of: to do, doing, done, blocked.
 
 ## Phase 4: finish
 
-| Task                                | Owner        | Status                                         |
-| ----------------------------------- | ------------ | ---------------------------------------------- |
-| README, `DEPLOY.md`, `INTERVIEW.md` | orchestrator | done                                           |
-| README part on own decisions        | Karthik      | to do                                          |
-| Final review                        | reviewer     | done                                           |
-| Web app on Vercel                   | orchestrator | blocked: Vercel needs access to the repository |
+| Task                                 | Owner        | Status |
+| ------------------------------------ | ------------ | ------ |
+| README, `DEPLOY.md`, `INTERVIEW.md`  | orchestrator | done   |
+| README part on own decisions         | Karthik      | to do  |
+| Final review                         | reviewer     | done   |
+| Web app on Vercel                    | orchestrator | done   |
+| Deploy the API to AWS and connect it | Karthik      | to do  |
 
 ## Answered questions
 

@@ -6,6 +6,8 @@ A homeowner answers 4 short questions on a phone and gets a monthly price for bo
 
 <img src="docs/screenshot.png" alt="The price page on a phone: £16.00 a month, with a breakdown that adds up to the price and a button to save the quote" width="320">
 
+**Web app:** <https://home-cover-quote-form.vercel.app>. The form opens, but it cannot show prices until the API is deployed to AWS.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22.18 or newer, and [Docker](https://www.docker.com) running. On Windows, use WSL.
