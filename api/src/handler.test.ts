@@ -198,6 +198,8 @@ describe('GET /quotes/{id}', () => {
     expectError(await getQuote(id), 404, 'not_found');
   });
 
+  // DynamoDB Local may delete an expired item at any time. In the rare case that it does so
+  // between the save and the read, this gives 404 instead of 410.
   test('an expired quote gives 410', async () => {
     const savedAt = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000); // 31 days ago
     const price = { status: 'offered' as const, monthlyPricePence: 1600, breakdown };

@@ -1,6 +1,6 @@
 # Plan
 
-Status is one of: done , doing, done, blocked.
+Status is one of: to do, doing, done, blocked.
 
 ## Phase 0: skeleton
 
@@ -30,7 +30,7 @@ Status is one of: done , doing, done, blocked.
 | Local server, and table creation in `dev-setup.sh` | api      | done   |
 | Connect the web app to the API, saved quote page   | web      | done   |
 | Tests for saving, conflicts and expiry             | tester   | done   |
-| Review                                             | reviewer | to do  |
+| Review                                             | reviewer | done   |
 
 ## Phase 3: proof
 

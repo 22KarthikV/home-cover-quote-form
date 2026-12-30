@@ -34,3 +34,9 @@ A quote that DynamoDB has already deleted gives 404, because nothing is left to 
 ## Permissions
 
 `dynamodb:GetItem` and `dynamodb:PutItem` on this table only.
+
+## Known limits
+
+- After 30 days DynamoDB deletes the two items separately. If only the quote is gone, repeating the original save gives an error until the request item is deleted too. The web app makes a new request key for each submission, so this needs a very late repeat.
+- If neither item has been deleted yet, repeating a save after 30 days returns the first quote even though it has expired. Opening its link then says so.
+- One save uses about 4 write units. The table has 10, so it can take 2 to 3 saves a second for a long time, plus short bursts. That is less than the API's limit of 10 requests a second, and was chosen to stay inside the AWS free allowance of 25.

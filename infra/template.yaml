@@ -12,10 +12,11 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       # The AWS free allowance covers provisioned capacity up to 25, but not pay-per-request.
+      # One save uses about 4 write units, so 10 units allow 2 to 3 saves a second, plus bursts.
       BillingMode: PROVISIONED
       ProvisionedThroughput:
-        ReadCapacityUnits: 5
-        WriteCapacityUnits: 5
+        ReadCapacityUnits: 10
+        WriteCapacityUnits: 10
       AttributeDefinitions:
         - AttributeName: pk
           AttributeType: S

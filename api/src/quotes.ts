@@ -26,7 +26,7 @@ export interface QuoteItem extends Omit<Quote, 'expiresAt'> {
 export interface RequestItem {
   pk: `REQUEST#${string}`;
   quoteId: string;
-  /** Same time as the quote, so both items are deleted together. */
+  /** Same time as the quote. DynamoDB deletes both items after it, but not at the same moment. */
   expiresAt: number;
 }
 

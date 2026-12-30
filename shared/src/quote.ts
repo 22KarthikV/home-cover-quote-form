@@ -71,7 +71,6 @@ export const ERROR_STATUS = {
   quote_expired: 410,
   cover_not_offered: 422,
   internal_error: 500,
-  not_implemented: 501,
 } as const;
 export type ErrorCode = keyof typeof ERROR_STATUS;
 

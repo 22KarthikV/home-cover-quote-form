@@ -81,13 +81,15 @@ export function SavedQuote({ quoteId }: { quoteId: string }) {
 function screenForError(error: unknown): Screen {
   const code: ErrorCode | undefined = error instanceof RequestError ? error.code : undefined;
   if (code === 'quote_expired') return { name: 'expired' };
-  // invalid_input means the ID in the link is not a possible quote ID.
-  if (code === 'not_found' || code === 'invalid_input') return { name: 'not-found' };
+  if (code === 'not_found') return { name: 'not-found' };
   return { name: 'error' };
 }
 
 function QuoteDetails({ quote }: { quote: Quote }) {
-  const savedUntil = new Date(quote.expiresAt).toLocaleDateString('en-GB', { dateStyle: 'long' });
+  const savedUntil = new Date(quote.expiresAt).toLocaleString('en-GB', {
+    dateStyle: 'long',
+    timeStyle: 'short',
+  });
 
   return (
     <>
