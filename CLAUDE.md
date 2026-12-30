@@ -13,7 +13,7 @@ This is a small portfolio project. Its owner must be able to explain every part 
 - Mark numbers that need a person "PENDING: Karthik to measure" and write the exact steps. Never simulate a human trial.
 - Never weaken, skip or delete a test to make it pass.
 - No secrets in the repository. `.env.example` holds fake values.
-- Do not deploy, create paid resources or merge to `main`. Do not ask for AWS keys.
+- Use free resources only. The web app is hosted on Vercel's free plan and only the orchestrator deploys it. The API is for the owner to deploy to AWS. Do not ask for AWS keys.
 
 ## Behaviour
 
@@ -21,6 +21,8 @@ This is a small portfolio project. Its owner must be able to explain every part 
 - **Money** is whole pence, never decimals.
 - **Pricing:** `api/src/pricing.ts` is pure: answers and rules in, price and breakdown out. Say clearly when cover cannot be offered.
 - **Rules are data.** The code finds brands and versions from `api/rules/<brand>/v<number>.json`. A new brand needs new rules files only. Each file is checked against `rulesSchema`, and a wrong file fails the build.
+- **Brand:** the web app reads it from `?brand=<name>`, or uses `VITE_DEFAULT_BRAND`. A saved quote opens at `?quote=<id>`.
+- **POST /prices:** returns the price and saves nothing.
 - **POST /quotes:** the server works out the price and never trusts one from the browser. The quote ID is random. The same request key with the same answers returns the first quote; with different answers it returns 409. Two clicks at the same moment create one quote.
 - **GET /quotes/{id}:** show the saved price and never recalculate it. Check the expiry date on every read, because DynamoDB can delete items late.
 - **Safety:** check all input on the server, limit CORS to the web address, limit request rates, and give Lambda only the DynamoDB permissions it needs.

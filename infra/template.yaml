@@ -11,7 +11,11 @@ Resources:
   QuotesTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      BillingMode: PAY_PER_REQUEST
+      # The AWS free allowance covers provisioned capacity up to 25, but not pay-per-request.
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
       AttributeDefinitions:
         - AttributeName: pk
           AttributeType: S
@@ -61,6 +65,12 @@ Resources:
                 - dynamodb:PutItem
               Resource: !GetAtt QuotesTable.Arn
       Events:
+        GetPrice:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref QuotesApi
+            Method: POST
+            Path: /prices
         CreateQuote:
           Type: HttpApi
           Properties:

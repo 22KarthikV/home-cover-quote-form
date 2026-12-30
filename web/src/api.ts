@@ -1,4 +1,9 @@
-import type { CreateQuoteRequest, Quote } from '@home-cover/shared';
+import type { CreateQuoteRequest, PriceRequest, PriceResult, Quote } from '@home-cover/shared';
+
+/** Will send POST /prices and return the price. Nothing is saved. */
+export async function fetchPrice(_request: PriceRequest): Promise<PriceResult> {
+  throw new Error('fetchPrice is not implemented yet');
+}
 
 /** Will send POST /quotes and return the saved quote. */
 export async function createQuote(_request: CreateQuoteRequest): Promise<Quote> {

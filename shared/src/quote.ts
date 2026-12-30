@@ -23,6 +23,10 @@ export const answersSchema = z.strictObject({
 });
 export type Answers = z.infer<typeof answersSchema>;
 
+/** Body of POST /prices. */
+export const priceRequestSchema = z.strictObject({ brand: brandSchema, answers: answersSchema });
+export type PriceRequest = z.infer<typeof priceRequestSchema>;
+
 /** Body of POST /quotes. */
 export const createQuoteRequestSchema = z.strictObject({
   /** Made once per submission by the browser with crypto.randomUUID(). */
@@ -41,7 +45,7 @@ export interface BreakdownLine {
   amountPence: number;
 }
 
-/** What the pricing function returns. The breakdown always adds up to the monthly price. */
+/** What the pricing function and POST /prices return. The breakdown always adds up to the monthly price. */
 export type PriceResult =
   | { status: 'offered'; monthlyPricePence: number; breakdown: BreakdownLine[] }
   | { status: 'declined'; reason: 'boiler-too-old'; message: string };

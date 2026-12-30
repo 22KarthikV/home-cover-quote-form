@@ -14,7 +14,7 @@ Status is one of: to do, doing, done, blocked.
 
 | Task                                                       | Owner        | Status |
 | ---------------------------------------------------------- | ------------ | ------ |
-| Owner answers the open questions below                     | Karthik      | to do  |
+| Owner answers the open questions below                     | Karthik      | done   |
 | Rules for one invented brand, `rules.ts`, `check-rules.ts` | api          | to do  |
 | `calculatePrice`                                           | api          | to do  |
 | Make the build run `check-rules`                           | orchestrator | to do  |
@@ -52,8 +52,8 @@ Status is one of: to do, doing, done, blocked.
 | README part on own decisions        | Karthik      | to do  |
 | Final review                        | reviewer     | to do  |
 
-## Open questions
+## Answered questions
 
-1. How does the homeowner see a price before saving, when the brief has only `POST /quotes` and `GET /quotes/{id}`?
-2. How does the web app know which brand it is showing?
-3. Where will the web app be hosted?
+1. A price is shown before saving with `POST /prices`, which saves nothing.
+2. The web app gets the brand from `?brand=<name>`, with a default in the settings.
+3. The web app is hosted on Vercel, using free resources only.

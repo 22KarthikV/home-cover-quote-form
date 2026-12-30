@@ -6,6 +6,8 @@ export async function handler(
   event: APIGatewayProxyEventV2,
 ): Promise<APIGatewayProxyStructuredResultV2> {
   switch (event.routeKey) {
+    case 'POST /prices':
+      return postPrice(event);
     case 'POST /quotes':
       return postQuote(event);
     case 'GET /quotes/{id}':
@@ -13,6 +15,13 @@ export async function handler(
     default:
       return errorResponse('not_found', 'There is nothing at this address.');
   }
+}
+
+/** Will check the input and return the price without saving anything. */
+async function postPrice(
+  _event: APIGatewayProxyEventV2,
+): Promise<APIGatewayProxyStructuredResultV2> {
+  return errorResponse('not_implemented', 'POST /prices is not implemented yet.');
 }
 
 /** Will check the input, work out the price and save the quote. */
