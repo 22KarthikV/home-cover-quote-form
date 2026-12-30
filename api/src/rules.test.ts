@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Rules } from '@home-cover/shared';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { calculatePrice } from './pricing.ts';
 import { findLatestRules, loadAllRules } from './rules.ts';
 
 function makeRules(brand: string, version: number): Rules {
@@ -65,6 +66,22 @@ describe('loadAllRules', () => {
   test('loads the real rules files, including maplewick v1', () => {
     const loaded = loadAllRules(new URL('../rules/', import.meta.url));
     expect(loaded).toContainEqual(expect.objectContaining({ brand: 'maplewick', version: 1 }));
+  });
+
+  test('the real maplewick v1 file gives the price worked out by hand', () => {
+    const loaded = loadAllRules(new URL('../rules/', import.meta.url));
+    const v1 = loaded.find((rules) => rules.brand === 'maplewick' && rules.version === 1);
+    const result = calculatePrice(
+      {
+        boilerAgeYears: 8,
+        homeType: 'semi-detached',
+        coverLevel: 'boiler-and-heating',
+        excessPence: 6000,
+      },
+      v1!,
+    );
+    // 900 base + 250 boiler age + 150 home type + 500 cover level - 200 excess = 1600
+    expect(result).toMatchObject({ status: 'offered', monthlyPricePence: 1600 });
   });
 });
 

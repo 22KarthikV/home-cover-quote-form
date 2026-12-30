@@ -14,7 +14,7 @@ One table. Its only key is a string called `pk`. It holds two kinds of item.
 
 ## Saving a quote
 
-1. Work out the price on the server and make a random quote ID.
+1. Look for the request item. If it exists, go straight to the comparison in step 4. This way a repeated request gets its first quote even if the price rules have changed since. Otherwise work out the price on the server and make a random quote ID.
 2. Put both items in one `TransactWriteItems` call. Each has the condition `attribute_not_exists(pk)`. Either both are saved or neither is.
 3. If the transaction succeeds, return the new quote.
 4. If it is cancelled because the request item already exists, read that item and then its quote, both with a consistent read.

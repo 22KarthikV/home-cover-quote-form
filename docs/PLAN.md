@@ -1,6 +1,6 @@
 # Plan
 
-Status is one of: to do, doing, done, blocked.
+Status is one of: done , doing, done, blocked.
 
 ## Phase 0: skeleton
 
@@ -20,16 +20,16 @@ Status is one of: to do, doing, done, blocked.
 | Make the build run `check-rules`                           | orchestrator | done   |
 | Form and price screen with a fixed response                | web          | done   |
 | Pricing tests worked out by hand                           | tester       | done   |
-| Review                                                     | reviewer     | to do  |
+| Review                                                     | reviewer     | done   |
 
 ## Phase 2: saving
 
 | Task                                               | Owner    | Status |
 | -------------------------------------------------- | -------- | ------ |
-| Save and open quotes, request key, expiry check    | api      | to do  |
-| Local server, and table creation in `dev-setup.sh` | api      | to do  |
-| Connect the web app to the API, saved quote page   | web      | to do  |
-| Tests for saving, conflicts and expiry             | tester   | to do  |
+| Save and open quotes, request key, expiry check    | api      | done   |
+| Local server, and table creation in `dev-setup.sh` | api      | done   |
+| Connect the web app to the API, saved quote page   | web      | done   |
+| Tests for saving, conflicts and expiry             | tester   | done   |
 | Review                                             | reviewer | to do  |
 
 ## Phase 3: proof

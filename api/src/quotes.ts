@@ -114,7 +114,9 @@ async function putBothItems(quoteItem: QuoteItem, requestItem: RequestItem): Pro
 }
 
 /** Looks for a quote already saved with this request key, and compares its brand and answers. */
-async function findEarlierSave(request: CreateQuoteRequest): Promise<SaveQuoteResult | undefined> {
+export async function findEarlierSave(
+  request: CreateQuoteRequest,
+): Promise<SaveQuoteResult | undefined> {
   const requestItem = await getItem<RequestItem>(`REQUEST#${request.requestKey}`);
   if (!requestItem) return undefined;
 

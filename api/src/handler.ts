@@ -10,7 +10,7 @@ import {
   type Quote,
 } from '@home-cover/shared';
 import { calculatePrice } from './pricing.ts';
-import { readQuote, saveQuote } from './quotes.ts';
+import { findEarlierSave, readQuote, saveQuote, type SaveQuoteResult } from './quotes.ts';
 import { findLatestRules, loadAllRules } from './rules.ts';
 
 // Loaded once when the Lambda starts. The path works in src and in the built dist folder.
@@ -56,13 +56,21 @@ async function postQuote(
   const input = createQuoteRequestSchema.safeParse(readJsonBody(event));
   if (!input.success) return invalidInput();
 
+  // Look first, so a repeated request gets its first quote even if the rules have changed since.
+  const earlierSave = await findEarlierSave(input.data);
+  if (earlierSave) return saveResponse(earlierSave);
+
   const rules = findLatestRules(allRules, input.data.brand);
   if (!rules) return unknownBrand();
 
   const price = calculatePrice(input.data.answers, rules);
   if (price.status === 'declined') return errorResponse('cover_not_offered', price.message);
 
-  const result = await saveQuote(input.data, price, rules.version, new Date());
+  return saveResponse(await saveQuote(input.data, price, rules.version, new Date()));
+}
+
+/** Turns the result of a save into a response. */
+function saveResponse(result: SaveQuoteResult): APIGatewayProxyStructuredResultV2 {
   switch (result.status) {
     case 'created':
       return jsonResponse(201, result.quote);
