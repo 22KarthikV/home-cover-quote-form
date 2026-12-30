@@ -29,17 +29,17 @@ This is a small portfolio project. Its owner must be able to explain every part 
 
 ## Commands
 
-| Command               | What it does                                               |
-| --------------------- | ---------------------------------------------------------- |
-| `npm run setup`       | Installs packages, starts Docker and DynamoDB Local        |
-| `npm run lint`        | ESLint and a Prettier check. `npm run format` fixes layout |
-| `npm run typecheck`   | Strict TypeScript check                                    |
-| `npm test`            | Unit tests (`*.test.ts` beside the code)                   |
-| `npm run test:e2e`    | Browser tests (`tests/e2e/*.spec.ts`)                      |
-| `npm run build`       | Bundles the Lambda into `api/dist` and the web app         |
-| `npm run check-rules` | Checks the rules files. `build` runs this first            |
-| `npm run dev:web`     | Web app on port 5173                                       |
-| `npm run dev:api`     | Local API on port 3000 (stub until Phase 2)                |
+| Command               | What it does                                                   |
+| --------------------- | -------------------------------------------------------------- |
+| `npm run setup`       | Installs packages, starts Docker and DynamoDB Local            |
+| `npm run lint`        | ESLint and a Prettier check. `npm run format` fixes layout     |
+| `npm run typecheck`   | Strict TypeScript check                                        |
+| `npm test`            | Unit tests (`*.test.ts` beside the code). Needs DynamoDB Local |
+| `npm run test:e2e`    | Browser tests (`tests/e2e/*.spec.ts`)                          |
+| `npm run build`       | Bundles the Lambda into `api/dist` and the web app             |
+| `npm run check-rules` | Checks the rules files. `build` runs this first                |
+| `npm run dev:web`     | Web app on port 5173                                           |
+| `npm run dev:api`     | Local API on port 3000                                         |
 
 Node runs the `.ts` files directly, so imports include the `.ts` ending. Playwright uses the Chrome at `/usr/bin/google-chrome`. Do not download a browser.
 

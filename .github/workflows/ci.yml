@@ -6,6 +6,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      dynamodb:
+        image: amazon/dynamodb-local
+        ports:
+          - 8000:8000
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -15,5 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run create-table
       - run: npm test
+      - run: npm run test:e2e
       - run: npm run build

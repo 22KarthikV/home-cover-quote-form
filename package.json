@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check-rules": "node scripts/check-rules.ts",
+    "create-table": "node --env-file=.env.example scripts/create-table.ts",
     "build": "npm run check-rules && npm run build -w api && npm run build -w web"
   },
   "devDependencies": {
